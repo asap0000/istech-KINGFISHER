@@ -1,10 +1,11 @@
 :root {
   color-scheme: light;
-  --paper: #f7f5ef;
-  --ink: #182f31;
-  --secondary: #415c5b;
-  --rule: #cbd2c9;
-  --accent: #213959;
+  --paper: #f2f6ff;
+  --surface: #ffffff;
+  --ink: #0a2a66;
+  --secondary: #34425e;
+  --rule: #d6e3ff;
+  --accent: #0066ff;
   --edge: clamp(1.25rem, 5vw, 5rem);
   font-family: Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   background: var(--paper);
@@ -16,7 +17,7 @@ body { margin: 0; line-height: 1.8; }
 h1, h2, h3, p, figure { margin: 0; }
 a { color: inherit; text-underline-offset: 0.23em; }
 a:hover { text-decoration-thickness: 0.12em; }
-:focus-visible { outline: 3px solid #193d6c; outline-offset: 4px; }
+:focus-visible { outline: 3px solid #0a2a66; outline-offset: 4px; }
 [id] { scroll-margin-top: 1.25rem; }
 .wrap { width: min(100% - 2 * var(--edge), 80rem); margin-inline: auto; }
 
@@ -30,7 +31,7 @@ a:hover { text-decoration-thickness: 0.12em; }
   padding: 0.5rem 1rem;
 }
 .skip-link:focus { transform: none; }
-.site-header { border-bottom: 1px solid var(--rule); }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--rule); }
 .header-inner {
   min-height: 4.75rem;
   display: flex;
@@ -48,6 +49,12 @@ nav { display: flex; gap: 0.25rem clamp(0.75rem, 2.8vw, 2rem); flex-wrap: wrap; 
 nav a { padding-block: 0.5rem; font-size: 0.875rem; font-weight: 700; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 
+.hero-band {
+  background:
+    linear-gradient(100deg, var(--surface) 35%, rgb(255 255 255 / 45%)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='135' fill='none' stroke='%23b8cfff'%3E%3Cpath d='M39 0v22.5L0 45v45l39 22.5V135M39 22.5 78 45v45l-39 22.5M0 45V45M78 45v45'/%3E%3C/svg%3E"),
+    var(--surface);
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
@@ -84,14 +91,14 @@ nav a:hover { text-decoration: underline; }
   font-size: 0.875rem;
   text-decoration: none;
 }
-.jump-link:hover { background: #172c47; }
+.jump-link:hover { background: #0a2a66; }
 .film { min-width: 0; }
 .film video {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  background: #e7e8e3;
+  background: #eaf1ff;
   border-radius: 0.5rem;
 }
 .film figcaption {
@@ -116,8 +123,7 @@ nav a:hover { text-decoration: underline; }
   white-space: nowrap;
 }
 
-.policy { background: #18283c; color: #faf9f2; }
-.policy :focus-visible { outline-color: #b9cbe3; }
+.policy { background: var(--surface); border-block: 1px solid var(--rule); }
 .policy-inner {
   display: grid;
   grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
@@ -125,25 +131,23 @@ nav a:hover { text-decoration: underline; }
   gap: clamp(1.25rem, 5vw, 5rem);
   padding-block: clamp(2.25rem, 5vw, 4rem);
 }
-.policy .label { color: #afc3dd; }
 .policy h2 { font-size: clamp(2.25rem, 4vw, 3.75rem); letter-spacing: -0.055em; line-height: 1.03; margin-top: 0.28em; }
 .policy h3 { font-size: clamp(1.125rem, 2vw, 1.45rem); margin-bottom: 0.45rem; }
-.policy-copy p { color: #dbe1e8; max-width: 42em; }
+.policy-copy p { color: var(--secondary); max-width: 42em; }
 .policy-copy p + p { margin-top: 0.85rem; }
 
 .classes { padding-block: clamp(2.75rem, 6vw, 5.5rem); }
 .classes h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -0.05em; line-height: 1.3; }
 .classes-intro p { max-width: 41em; color: var(--secondary); margin-top: 0.75rem; }
-.class-list { list-style: none; padding: 0; margin: 1.75rem 0 0; border-top: 1px solid var(--rule); }
+.class-list { list-style: none; padding: 0; margin: 1.75rem 0 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 0.75rem; }
 .class-row {
-  --class-color: #527c70;
   display: grid;
-  grid-template-columns: clamp(7.5rem, 13vw, 10rem) minmax(8rem, 0.42fr) minmax(0, 1fr);
+  grid-template-columns: clamp(7.5rem, 13vw, 10rem) minmax(12.5rem, 0.5fr) minmax(0, 1fr);
   align-items: center;
   column-gap: clamp(1rem, 3vw, 3rem);
-  padding-block: 1.4rem;
-  border-bottom: 1px solid var(--rule);
+  padding: 1.4rem clamp(1rem, 2.5vw, 2rem);
 }
+.class-row + .class-row { border-top: 1px solid var(--rule); }
 .class-portrait figcaption {
   margin-top: 0.3rem;
   color: var(--secondary);
@@ -167,18 +171,14 @@ nav a:hover { text-decoration: underline; }
 .quartz { --portrait-x: 558; --portrait-y: 134; }
 .iron { --portrait-x: 809; --portrait-y: 138; }
 .fluorite { --portrait-x: 1059; --portrait-y: 168; }
-.class-name { padding-inline-start: 0.95rem; border-inline-start: 4px solid var(--class-color); }
+.class-name { display: flex; align-items: center; gap: 0.85rem; }
+.crystal { flex: none; inline-size: clamp(3.25rem, 5vw, 4.25rem); block-size: auto; }
 .class-name span { color: var(--secondary); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; }
 .class-name h3 { font-size: clamp(1.2rem, 2.3vw, 1.55rem); line-height: 1.35; }
 .class-description { max-width: 43em; color: var(--secondary); }
 .class-summary { font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; }
-.corundum .class-name { border-image: linear-gradient(#a94259 50%, #3b6295 50%) 1; }
-.topaz { --class-color: #9a6c21; }
-.quartz { --class-color: #8376ad; }
-.iron { --class-color: #616971; }
-.fluorite { --class-color: #4b8b74; }
 
-.product-notes { background: #e8ebf0; border-top: 1px solid var(--rule); }
+.product-notes { background: var(--surface); border-top: 1px solid var(--rule); }
 .product-notes-inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -188,7 +188,8 @@ nav a:hover { text-decoration: underline; }
 .product-notes h2 { font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.45; }
 .product-notes p { color: var(--secondary); margin-top: 0.6rem; }
 
-.site-footer { border-top: 1px solid var(--rule); }
+.site-footer { background: var(--surface); border-top: 1px solid var(--rule); }
+.site-footer p a { color: var(--accent); }
 .footer-inner {
   display: flex;
   align-items: flex-start;
